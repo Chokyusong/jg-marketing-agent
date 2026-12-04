@@ -1,0 +1,11 @@
+# .onic/dev.toml — ONIC Dev 설정(`onic init`이 만든 제안 · 찾은 스택: python).
+# main(기준 브랜치)에 병합된 판만 읽힌다. 병합 전에는 onic이 이 저장소에서 아무것도 하지 않는다.
+# 키 설명: ONIC-Dev 저장소 templates/dev.toml
+name = "jg-marketing-agent"
+base = "main"
+# merge: "auto"(시험 통과하면 처리기가 병합) | "approve"(onic:approved 라벨이 붙어야 병합)
+merge = "approve"
+
+[test]
+# 명령 하나 = 인수 목록. 시험이 실패하면 병합하지 않는다.
+full = ["python", "-m", "pytest", "-q"]
